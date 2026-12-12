@@ -17,14 +17,16 @@
       "name": "Action (Page Up)",
       "description": "Triggered when pressing Page Up (or your rebound key) on a physical keyboard.",
       "default": ["PageUp"],
-      "category": "Mobile Keyboard"
+      "category": "Mobile Keyboard",
+      "platforms": ["win", "mac", "android", "ios"]
     },
     "action-page-down": {
       "type": "keybind",
       "name": "Action (Page Down)",
       "description": "Triggered when pressing Page Down (or your rebound key) on a physical keyboard.",
       "default": ["PageDown"],
-      "category": "Mobile Keyboard"
+      "category": "Mobile Keyboard",
+      "platforms": ["win", "mac", "android", "ios"]
     }
   }
 }
