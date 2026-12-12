@@ -1,0 +1,30 @@
+{
+  "geode": "5.0.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "version": "v1.0.0",
+  "id": "yourname.mobile-keybinds",
+  "name": "Mobile Physical Keybinds",
+  "developer": "YourName",
+  "description": "Physical keyboard keybinds on mobile, with PageUp and PageDown support.",
+  "settings": {
+    "action-page-up": {
+      "type": "keybind",
+      "name": "Action (Page Up)",
+      "description": "Triggered when pressing Page Up (or your rebound key) on a physical keyboard.",
+      "default": ["PageUp"],
+      "category": "Mobile Keyboard"
+    },
+    "action-page-down": {
+      "type": "keybind",
+      "name": "Action (Page Down)",
+      "description": "Triggered when pressing Page Down (or your rebound key) on a physical keyboard.",
+      "default": ["PageDown"],
+      "category": "Mobile Keyboard"
+    }
+  }
+}
