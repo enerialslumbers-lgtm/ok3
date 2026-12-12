@@ -3,42 +3,40 @@
 
 using namespace geode::prelude;
 
-static void handlePageUpAction(bool down, bool repeat) {
+static void triggerBind(std::string const& id, bool down, bool repeat) {
     if (!down || repeat) {
         return;
     }
-    log::info("Page Up keybind triggered");
+    log::info("Triggered keybind setting: {}", id);
     if (auto* playLayer = PlayLayer::get()) {
-        // Add your PlayLayer action here
-        (void)playLayer;
-    }
-}
-
-static void handlePageDownAction(bool down, bool repeat) {
-    if (!down || repeat) {
-        return;
-    }
-    log::info("Page Down keybind triggered");
-    if (auto* playLayer = PlayLayer::get()) {
-        // Add your PlayLayer action here
         (void)playLayer;
     }
 }
 
 $on_game(Loaded) {
-    listenForKeybindSettingPresses(
-        "action-page-up",
-        [](Keybind const&, bool down, bool repeat, bool) {
-            handlePageUpAction(down, repeat);
-            return ListenerResult::Propagate;
-        }
-    );
+    auto* mod = Mod::get();
 
-    listenForKeybindSettingPresses(
-        "action-page-down",
-        [](Keybind const&, bool down, bool repeat, bool) {
-            handlePageDownAction(down, repeat);
-            return ListenerResult::Propagate;
-        }
-    );
+    if (mod->hasSetting("action-page-up")) {
+        listenForKeybindSettingPresses(
+            "action-page-up",
+            [](Keybind const&, bool down, bool repeat, bool) {
+                triggerBind("action-page-up", down, repeat);
+                return ListenerResult::Propagate;
+            }
+        );
+    } else {
+        log::warn("Setting 'action-page-up' not found in mod.json");
+    }
+
+    if (mod->hasSetting("action-page-down")) {
+        listenForKeybindSettingPresses(
+            "action-page-down",
+            [](Keybind const&, bool down, bool repeat, bool) {
+                triggerBind("action-page-down", down, repeat);
+                return ListenerResult::Propagate;
+            }
+        );
+    } else {
+        log::warn("Setting 'action-page-down' not found in mod.json");
+    }
 }
